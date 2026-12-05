@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Note from './Note.jsx';
 import Work from './Work.jsx';
 import Blog from './Blog.jsx';
-import Noticias from './Noticias.jsx'; // 1. Certifique-se de ter importado Noticias!
+import Noticias from './Noticias.jsx'; 
+import Comunidade from './Comunidade.jsx'; 
 
 export default function About() {
     const [currentPage, setCurrentPage] = useState(1);
@@ -40,6 +41,8 @@ export default function About() {
                 return <Note />;
             case 5:
                 return <Noticias />; 
+            case 6:
+                return <Comunidade />;
             default:
                 return null;
         }
@@ -54,7 +57,7 @@ export default function About() {
                     <Nav.Link href="#tarefas" onClick={() => setCurrentPage(3)}>Tarefas</Nav.Link>
                     <Nav.Link href="#note" onClick={() => setCurrentPage(4)}>Anotações</Nav.Link>
                     <Nav.Link href="#noticias" onClick={() => setCurrentPage(5)}>Notícias</Nav.Link>
-                </Nav>
+                    <Nav.Link href="#comunidade" onClick={() => setCurrentPage(6)}>Comunidade</Nav.Link>
             </Navbar>
             {renderContent()}
         </>
